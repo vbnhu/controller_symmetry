@@ -1,0 +1,6 @@
+order1_symmetric : search value 0.566146   exact supremum of tolerated loss 0.566146   | closed-interval certificate at printed rho = 283/500: PASS
+order1_any       : search value 0.636363   exact supremum of tolerated loss 0.636363   | closed-interval certificate at printed rho = 159/250: PASS
+order2_symmetric : search value 0.887593   exact supremum of tolerated loss 0.887593   | closed-interval certificate at printed rho = 887/1000: PASS
+order2_any       : search value 0.887594   exact supremum of tolerated loss 0.887594   | closed-interval certificate at printed rho = 887/1000: PASS
+
+self-test s^3+(1+t)s^2+(1+t)s+3t+3/4 (tangency at t=1/2): (1/2, False) (expected loss 1/2)

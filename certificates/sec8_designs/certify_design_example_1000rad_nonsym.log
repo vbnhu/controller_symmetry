@@ -1,0 +1,19 @@
+== example P=(s-1)/(s^2-2s+2), closed-loop pole magnitudes up to 1000 rad/s, non-symmetric  (design_example_1000rad_nonsym.json): pole 1 +- 1 j, zero 1, degree 10
+corrections (relative to the largest coefficient 3.0e+04): N1 1.7e-09, N2 -6.1e-08, 8.5e-08, -3.9e-08
+exact: N1(z) = N2(z) = D(z);  N1+N2-D divisible by the pole polynomial
+controller recovered exactly (N1 = dY + nX1, N2 = dY + nX2, D = dY + n(X1+X2)): True ; proper (deg X1, deg X2 <= deg Y = 8): True
+Routh D (healthy): Hurwitz = True
+Routh N1 (jam R): Hurwitz = True
+Routh N2 (jam L): Hurwitz = True
+Routh controller denominator: Hurwitz = True
+closed-loop poles of D (healthy) below 1000 in magnitude: True
+closed-loop poles of N1 (jam R) below 1000 in magnitude: True
+closed-loop poles of N2 (jam L) below 1000 in magnitude: True
+healthy: exact peak in [16.19156274, 16.19156276]
+jam 1  : exact peak in [16.19480811, 16.19480813]
+jam 2  : exact peak in [16.18939617, 16.18939619]
+worst of three (certified upper bound) = 16.19480813
+gamma* = 1/|B_p(z)| = 5.0
+ring case; Pick margin at the certified level, per sheet k: -6: -1.41e+10, -5: -2.422e+8, -4: -4.161e+6, -3: -7.148e+4, -2: -1227.0, -1: -20.14, 0: -0.004915, 1: -20.1, 2: -1227.0, 3: -7.148e+4, 4: -4.161e+6, 5: -2.422e+8, 6: -1.41e+10
+k = 0, interval arithmetic: INFEASIBLE
+=> symmetric controllers CANNOT reach the certified worst peak 16.194808 of this non-symmetric design

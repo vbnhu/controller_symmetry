@@ -1,0 +1,26 @@
+=== Part A: symbolic identities ===
+A1  T(y) = M1((g2+r)/(1+r g2)), g2 = (1-y)/(beta2(1+y))            : ok
+A2  k1k4+k2k3 = 4 b1 b2 (1-r^2); numerator/denominator decompositions : ok
+A3  T(mu2)=mu1, T(1/mu2)=1/mu1, T(1)=(1-b1 r)/(1+b1 r)               : ok
+A4  F(A)+F(1/A) = (mu1^2-mu2^2)(1-1/(mu1 mu2)^2)                     : ok
+A5  H' = c_H f(b), H'' = c_H (k3/k4)^2 f'(b)/(2b), f' = (3k0 b^2+4b-1)/(b^2(1-b)^4) : ok
+A6  Upsilon(y) = k2 k4 (3 k0 b^2 + 4 b - 1)                           : ok
+A7  E = (a-c)^3 [a(a-1)+c(c-1)] (U1^2-U1U2+U2^2);
+    f'(a)/a + f'(c)/c = (a-c)^2 [a(a-1)+c(c-1)] (U1^2-U1U2+U2^2) / (a^3 c^3 (1-a)^3 (1-c)^3 Q) : ok
+    factor of (U1^2-U1U2+U2^2): (a - c)**2*(a**2 - a + c**2 - c)/(a**3*c**3*(a - 1)**3*(c - 1)**3*(a**2 + a*c - 3*a + c**2 - 3*c + 3))
+
+=== Part B: corner formula against direct optimisation ===
+poles 1.5,2.25; zero 1 (sigma=+1)            sigma=+1  2X*=1.469387755  A+ye^2=1.367513842  c*=1.367513842  direct=1.367513842  rho*=0.632486  Thm4 raw=0.632486158
+poles .47,.53; zero 1 (sigma=-1)             sigma=-1  2X*=1.281845193  A+ye^2=1.168009861  c*=1.168009861  direct=1.168009861  rho*=0.831990  Thm4 raw=0.831990139
+poles 1,2; zeros .75,4 (tie)                 sigma=-1  2X*=1.623718481  A+ye^2=1.651514135  c*=1.623718481  direct=1.623718481  rho*=0.376282
+poles 1,2; zeros .32,2.6 (gap, Q>0)          sigma=-1  2X*=1.650992132  A+ye^2=1.650617657  c*=1.650617657  direct=1.650617657  rho*=0.349382
+poles 1,3; zeros 57s^2-115s+108              sigma=+1  2X*=1.125000000  A+ye^2=1.126130009  c*=1.125000000  direct=1.125000000  rho*=0.875000
+poles 1,3; zero pair 4.95*sqrt3, psi=.3      sigma=+1  2X*=0.999481824  A+ye^2=0.934457407  c*=0.934457407  direct=0.934457407  rho*=1.000000
+poles 1,2; zeros 5,7,9 (sigma=-1)            sigma=-1  2X*=1.486993434  A+ye^2=1.424489325  c*=1.424489325  direct=1.424489325  rho*=0.575511
+poles 2,5; zeros 0.3,0.4,9 (sigma=-1)        sigma=-1  2X*=1.006430671  A+ye^2=1.003143970  c*=1.003143970  direct=1.003143970  rho*=0.996856
+fixed cases: max |formula - direct| = 6.75e-11
+random plants: 40, corner binding in 32, complete loss feasible (c*<1) in 16, max |formula - direct| = 1.16e-10
+
+=== Part C: shape of F (single switch of F'' from - to +; strict crossing at y_e^2) ===
+2000 random (beta1,beta2,r): violations of "Upsilon switches sign at most once, from - to +" and of T>0: 0
+ALL CHECKS PASSED

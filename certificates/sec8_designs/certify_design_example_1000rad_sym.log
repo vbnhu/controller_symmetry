@@ -1,0 +1,20 @@
+== example P=(s-1)/(s^2-2s+2), closed-loop pole magnitudes up to 1000 rad/s, symmetric  (design_example_1000rad_sym.json): pole 1 +- 1 j, zero 1, degree 10
+symmetric design: one common correction on N1 = N2 (relative to the largest coefficient 9.6e+04): 4.3e-15, -5.9e-15, 2.4e-15
+exact: N1 = N2, i.e. the certified controller is symmetric
+exact: N1(z) = N2(z) = D(z);  N1+N2-D divisible by the pole polynomial
+controller recovered exactly (N1 = dY + nX1, N2 = dY + nX2, D = dY + n(X1+X2)): True ; proper (deg X1, deg X2 <= deg Y = 8): True
+Routh D (healthy): Hurwitz = True
+Routh N1 (jam R): Hurwitz = True
+Routh N2 (jam L): Hurwitz = True
+Routh controller denominator: Hurwitz = True
+closed-loop poles of D (healthy) below 1000 in magnitude: True
+closed-loop poles of N1 (jam R) below 1000 in magnitude: True
+closed-loop poles of N2 (jam L) below 1000 in magnitude: True
+healthy: exact peak in [22.94783219, 22.94783221]
+jam 1  : exact peak in [22.94001582, 22.94001584]
+jam 2  : exact peak in [22.94001582, 22.94001584]
+worst of three (certified upper bound) = 22.94783221
+gamma* = 1/|B_p(z)| = 5.0
+ring case; Pick margin at the certified level, per sheet k: -6: -6.331e+8, -5: -1.823e+7, -4: -5.247e+5, -3: -1.51e+4, -2: -433.8, -1: -11.56, 0: 0.001748, 1: -11.53, 2: -433.8, 3: -1.51e+4, 4: -5.247e+5, 5: -1.823e+7, 6: -6.331e+8
+k = 0, interval arithmetic: not decided
+=> symmetric controllers may reach the certified worst peak 22.947832 of this symmetric design

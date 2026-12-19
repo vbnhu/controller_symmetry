@@ -1,0 +1,17 @@
+== R0_p1_z2  (design_pole1_zero2_deg18.json): pole 1, zero 2, degree 18
+corrections (relative to the largest coefficient 2.5e+12): N1 4.3e-08, N2 -1.0e-06, 9.7e-07
+exact: N1(z) = N2(z) = D(z);  N1+N2-D divisible by the pole polynomial
+controller recovered exactly (N1 = dY + nX1, N2 = dY + nX2, D = dY + n(X1+X2)): True ; proper (deg X1, deg X2 <= deg Y = 17): True
+Routh D (healthy): Hurwitz = True
+Routh N1 (jam R): Hurwitz = True
+Routh N2 (jam L): Hurwitz = True
+Routh controller denominator: Hurwitz = True
+healthy: exact peak in [6.19590232, 6.19590233]
+jam 1  : exact peak in [6.19542470, 6.19542472]
+jam 2  : exact peak in [6.20115126, 6.20115128]
+worst of three (certified upper bound) = 6.20115128
+gamma* = 1/|B_p(z)| = 3.0
+ring case; Pick margin at the certified level, per sheet k: 0: -0.0001384
+k = 0, interval arithmetic: INFEASIBLE
+=> symmetric controllers CANNOT reach the certified worst peak 6.201151 of this non-symmetric design
+symmetric infimum (value stored in the design file): 6.214719527639432  gap 0.218 %

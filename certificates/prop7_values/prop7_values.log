@@ -1,0 +1,41 @@
+(i) gamma_circ(gamma*)
+   gamma* = 6/5  [P=(s-1)/(s-11)]    ->     1.3452235341   paper       1.3452   ok
+   gamma* = 2                        ->              3.0   paper         3.00   ok
+   gamma* = 3                        ->     6.2147195278   paper      6.21472   ok
+   gamma* = 4                        ->     11.580295383   paper        11.58   ok
+   gamma* = 5  [Sec. VIII example]   ->    20.6670479772   paper  20.66704798   ok
+   gamma* = 6                        ->    36.1928141754   paper        36.19   ok
+   gamma* = 2.6 [0.5+-j]             ->    4.73266488144   paper      4.73266   ok
+   gamma* = 2.44/1.64 [0.2+-j]       ->    1.87307777773   paper      1.87308   ok
+   gamma* = 2.69/1.49 [0.3+-j]       ->    2.53919813741   paper      2.53920   ok
+   gamma_circ(5) to 12 digits: 20.66704797724   gamma_circ(6/5): 1.345223534
+   11.2 % claim: 1 - 18.344231/20.66704798 = 0.112392
+(ii) level function from the geometry alone
+   gamma=   1.05: l geom = 0.973048197822444  l formula = 0.973048197822444  modulus/angle 2.914721791 vs 2.914721791  ok
+   gamma= 1.3452: l geom = 0.833342749578624  l formula = 0.833342749578624  modulus/angle 2.494117463 vs 2.494117463  ok
+   gamma=      2: l geom = 0.644318281839782  l formula = 0.644318281839782  modulus/angle 1.823476582 vs 1.823476582  ok
+   gamma=    2.9: l geom = 0.510388271235713  l formula = 0.510388271235713  modulus/angle 0.5500469136 vs 0.5500469136  ok
+   gamma=    3.1: l geom = 0.490216383022277  l formula = 0.490216383022277  modulus/angle 0.5454800705 vs 0.5454800705  ok
+   gamma=      5: l geom = 0.373354700802785  l formula = 0.373354700802785  modulus/angle 2.29243167 vs 2.29243167  ok
+   gamma= 20.667: l geom = 0.200000163691333  l formula = 0.200000163691333  modulus/angle 5.352131586 vs 5.352131586  ok
+   gamma=    100: l geom = 0.127439388314486  l formula = 0.127439388314486  modulus/angle 8.516693026 vs 8.516693026  ok
+   limits: l(1.0001) = 0.99994969  l(2.9999) = 0.50001008  l(3.0001) = 0.49998992  l(1e5) = 0.048734
+   strictly decreasing on a grid of (1, 21): True
+(iii) achievability above the infimum (covering map pulled back; peaks on the imaginary axis)
+   P=(s-1)/(s-11), gamma*=6/5, lune: level gamma_1 = 1.3453, |c_u| = 0.99996329 < 1, S_L(z)-1 = 1.29e-26, max|S_L(p_i)| = 4.42e-26
+      peaks on the axis: |S_L| <= 1.345250069, |S_0| <= 1.345219152  (both must be < gamma_1)
+   P=(s-1)/(s^2-2s+2), gamma*=5, ring: level gamma_1 = 20.6671, |c_u| = 0.99999911 < 1, S_L(z)-1 = 1.81e-25, max|S_L(p_i)| = 6.27e-26
+      peaks on the axis: |S_L| <= 20.66706901, |S_0| <= 20.6670578  (both must be < gamma_1)
+   pole 1, zero 2, gamma*=3, ring: level gamma_1 = 6.2148, |c_u| = 0.99999345 < 1, S_L(z)-1 = 5.17e-26, max|S_L(p_i)| = 4.96e-26
+      peaks on the axis: |S_L| <= 6.214748579, |S_0| <= 6.214725668  (both must be < gamma_1)
+   gamma* = 1.2, level 1.3451: required |c_u| = l(gamma)*gamma* = 1.000059316  (> 1: infeasible on sheet zero)
+   gamma* = 5.0, level 20.6670: required |c_u| = l(gamma)*gamma* = 1.000000818  (> 1: infeasible on sheet zero)
+   constant controller k=-11/6 for (s-1)/(s-11): worst peak on the grid = 1.5 (paper 3/2)
+(iv) sheets
+   example gamma*=5: L = 5.3521363, d_1 = 0.95318307, tanh(pi^2/L) = 0.95118236, beta_hat = 1/sqrt5 = 0.4472136
+   min over gamma* in [2.25, 80] of tanh(pi^2/L) - 1/sqrt(gamma*) = 0.00102607  at gamma*=80: 0.00102607
+   the test changes sign at gamma* = 81.5003 (paper: about 81.5)
+   at gamma*=80: L = 87.101175  i.e. gamma_circ(80) ~ sqrt(2) exp(L/2) = 1.1596e+19 ; gamma_circ(10) ~ 324.16078 ; gamma_circ(20) ~ 75354.896
+   x(1-x^2) at 1/sqrt(80) = 0.11040586  log2/(2pi) = 0.1103178
+(v) lower bound (40): gamma^3/(gamma-2) >= gamma*^3 at gamma*=5 -> 10.0
+ALL PASS

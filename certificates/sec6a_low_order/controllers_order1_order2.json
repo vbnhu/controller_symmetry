@@ -1,0 +1,73 @@
+{
+ "_comment": "Controllers of order one and two for the plant (33) with tilde z = 2/5, i.e. P = (3s-7)(s+1)/(5(s-1)^2) (Sec. VI-A). k_L = nL/den, k_R = nR/den, one shared monic denominator; coefficients highest power first, IEEE doubles printed with 17 significant digits (the certificate treats each double as the exact rational it represents). search_value = tolerated loss found by the numerical search.",
+ "order1_symmetric": {
+  "order": 1,
+  "search_value": 0.5661463713682654,
+  "den": [
+   1.0,
+   0.9412328914799858
+  ],
+  "nL": [
+   -0.8333333333333333,
+   0.33615460409999476
+  ],
+  "nR": [
+   -0.8333333333333333,
+   0.33615460409999476
+  ]
+ },
+ "order1_any": {
+  "order": 1,
+  "search_value": 0.6363626708760164,
+  "den": [
+   1.0,
+   0.8873250193160719
+  ],
+  "nL": [
+   -0.4862528839485778,
+   0.6338036935500159
+  ],
+  "nR": [
+   -1.1804137827169656,
+   -2.9789364261005e-07
+  ]
+ },
+ "order2_symmetric": {
+  "order": 2,
+  "search_value": 0.8875933076913437,
+  "den": [
+   1.0,
+   1.870903237600634,
+   1.381566183086376
+  ],
+  "nL": [
+   -0.8333327778923683,
+   -0.8749905090073336,
+   0.49341646579972365
+  ],
+  "nR": [
+   -0.8333327778923683,
+   -0.8749905090073336,
+   0.49341646579972365
+  ]
+ },
+ "order2_any": {
+  "order": 2,
+  "search_value": 0.887593903017308,
+  "den": [
+   1.0,
+   1.8709035631266673,
+   1.3815657464066404
+  ],
+  "nL": [
+   -0.8333331848504608,
+   -0.874990782940867,
+   0.4934166976278387
+  ],
+  "nR": [
+   -0.8333334817614504,
+   -0.8749907907986536,
+   0.49341597780171353
+  ]
+ }
+}

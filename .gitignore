@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+figures/out/
+checks/*/out/
+# certificate logs are part of the repository
+!*.log
