@@ -3,10 +3,10 @@ Run: /usr/bin/python3 -B appC_symbolic_identities.py > appC_symbolic_identities.
 Part A: exact symbolic identities used in Appendix C (sympy). Item A7 is the identity for N_9, the only step
         of the proof that is not carried out by hand; in A7, a = b_1, c = b_2, p = 1-a, q = 1-c, Q = U_3, and
         E = N_9.
-Part B: the corner formula (27), 2-rho* = max{1, min(2X*, mu_2^2+y_e^2)} (A = mu_2^2 below), against an
+Part B: the corner formula (26), 2-rho* = max{1, min(2X*, mu_2^2+y_e^2)} (A = mu_2^2 below), against an
         independent direct optimisation over the Pick region (numpy/scipy), for both signs
         sigma = sgn B_z(p_1), and against Theorem 4 when n_z = 1.
-Part C: sign pattern of Upsilon in (55) on random data.
+Part C: sign pattern of Upsilon in (48) on random data.
 """
 import sys as _sys
 if _sys.flags.optimize:   # the checks below are assertions; python -O would remove them
@@ -57,7 +57,7 @@ assert sp.simplify(sp.diff(H, X) - cH*f.subs(subs0)) == 0
 assert sp.simplify(sp.diff(H, X, 2) - cH*(K3/K4)**2*(sp.diff(f, t)/(2*t)).subs(subs0)) == 0
 assert sp.simplify(sp.diff(f, t) - (3*k0*t**2 + 4*t - 1)/(t**2*(1 - t)**4)) == 0
 print("A5  H' = c_H f(b), H'' = c_H (k3/k4)^2 f'(b)/(2b), f' = (3k0 b^2+4b-1)/(b^2(1-b)^4) : ok")
-# A6: Upsilon(y) of (55) in the scaled variable
+# A6: Upsilon(y) of (48) in the scaled variable
 Ups = 3*K1*K3*y**2 + 4*K2*K3*y - K2*K4
 assert sp.simplify(Ups.subs(y, K4*t/K3) - K2*K4*(3*(K1*K4/(K2*K3))*t**2 + 4*t - 1)) == 0
 print('A6  Upsilon(y) = k2 k4 (3 k0 b^2 + 4 b - 1)                           : ok')

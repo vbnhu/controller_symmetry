@@ -11,7 +11,7 @@
    gamma* = 4  Gamma0 = 11.580295383   ring geometry: 11.580295383
    gamma* = 5  Gamma0 = 20.6670479772   ring geometry: 20.6670479772
    gamma* = 6  Gamma0 = 36.1928141754   ring geometry: 36.1928141754
-   gamma* = 80: Gamma0 = 1.1595644e+19 (Proposition 7: about 1.1596e19)
+   gamma* = 80: Gamma0 = 1.1595644e+19 (Proposition 4: about 1.1596e19)
 == 3. same gamma*, different pole sets, full Pick matrix (k = 0 for real poles):
    z=2 poles=[(1+0j)]: gamma*=3.0  Gamma0(gamma*)=6.214719528  full-Pick threshold=6.214719528
    z=3 poles=[(1+0j), (1.5+0j)]: gamma*=6.0  Gamma0(gamma*)=36.19281418  full-Pick threshold=36.19281418

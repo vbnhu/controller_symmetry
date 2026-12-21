@@ -1,13 +1,13 @@
 #!/usr/bin/python3
-"""Numerical checks of Proposition 7, Appendix G and the values quoted in Section VIII (mpmath, 40 digits).
-Run: /usr/bin/python3 -B prop7_values.py > prop7_values.log
-(i)   gamma_circ(gamma*) from (39)/(39') at the quoted plants;
+"""Numerical checks of Proposition 4, Appendix H and the values quoted in Section XII (mpmath, 40 digits).
+Run: /usr/bin/python3 -B problem2_symmetric_infimum.py > problem2_symmetric_infimum.log
+(i)   gamma_circ(gamma*) from (38)/(38') at the quoted plants;
 (ii)  the level function l(gamma) recomputed from the geometry alone (Moebius map built from the two
       circles, no closed forms of the paper) and compared with sin(pi Theta / 2L);
 (iii) achievability just above the infimum, by pulling a contracted Blaschke product back through the
       covering map and measuring the three peaks on the imaginary axis (P = (s-1)/(s-11) and the example);
 (iv)  sheet distances (65) and the range 2 < gamma* <= 80 of part (e);
-(v)   the lower bound (40)."""
+(v)   the lower bound (39)."""
 import mpmath as mp
 mp.mp.dps = 40
 
@@ -37,7 +37,7 @@ def gcirc_bis(gs):                       # plain bisection, as a second solver
 ok = True
 print("(i) gamma_circ(gamma*)")
 quoted = [("6/5  [P=(s-1)/(s-11)]", mp.mpf(6) / 5, "1.3452", 4), ("2", 2, "3.00", 2), ("3", 3, "6.21472", 5), ("4", 4, "11.58", 2),
-          ("5  [Sec. VIII example]", 5, "20.66704798", 8), ("6", 6, "36.19", 2), ("2.6 [0.5+-j]", mp.mpf("1.25") / mp.mpf("3.25") ** -1 if False else mp.mpf("3.25") / mp.mpf("1.25"), "4.73266", 5),
+          ("5  [Sec. XII example]", 5, "20.66704798", 8), ("6", 6, "36.19", 2), ("2.6 [0.5+-j]", mp.mpf("1.25") / mp.mpf("3.25") ** -1 if False else mp.mpf("3.25") / mp.mpf("1.25"), "4.73266", 5),
           ("2.44/1.64 [0.2+-j]", mp.mpf("2.44") / mp.mpf("1.64"), "1.87308", 5), ("2.69/1.49 [0.3+-j]", mp.mpf("2.69") / mp.mpf("1.49"), "2.53920", 5)]
 for name, gs, q, nd in quoted:
     g = gcirc_bis(gs)
@@ -158,5 +158,5 @@ x = 1 / mp.sqrt(80)
 print("   x(1-x^2) at 1/sqrt(80) =", mp.nstr(x * (1 - x * x), 8), " log2/(2pi) =", mp.nstr(mp.log(2) / (2 * mp.pi), 8))
 ok &= bool(x * (1 - x * x) > mp.log(2) / (2 * mp.pi))
 
-print("(v) lower bound (40): gamma^3/(gamma-2) >= gamma*^3 at gamma*=5 ->", mp.nstr(mp.findroot(lambda t: t ** 3 / (t - 2) - 125, 9), 12))
+print("(v) lower bound (39): gamma^3/(gamma-2) >= gamma*^3 at gamma*=5 ->", mp.nstr(mp.findroot(lambda t: t ** 3 / (t - 2) - 125, 9), 12))
 print("ALL PASS" if ok else "FAIL")

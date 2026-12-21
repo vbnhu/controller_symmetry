@@ -1,16 +1,16 @@
-"""Boundary search behind the extreme-function check (long version, Section V-C, complex pair of Fig. 5(b)).
+"""Boundary search behind the extreme-function check (long version, Section V-D, complex pair of Fig. 5(b)).
 Independent implementations: no code is shared with maps/two_channel_engine.py or maps/exact_two_real.py.
 
 Two real poles
   weights()            Blaschke weights beta_j = B_z(p_j)
   xrange_g()           attainable interval of x = a(p1) for a given y = a(p2), computed in the g-plane from the region G
                        (does NOT use the Moebius map T or its coefficients)
-  brute_rr()           exact closure optimum c = min sum y_i^2 by a two-variable search using xrange_g (both boundaries)
+  brute_rr()           numerical estimate of the closure optimum c = min sum y_i^2 by a two-variable search using xrange_g (both boundaries)
   corner_formula()     corner formula of Theorem 5 as stated (labelling, T, xbar, y_e)
 Complex pair
   bK()                 boundary of K = {a(p)} from the degree-one boundary functions g = eps (s-a)/(s+a)
   slackK()             membership of xi in K through the lens condition of the paper (eq:lens)
-  exact_c()/corner_c() exact two-channel optimum (bisection on c, boundary scan) and the extreme-function
+  exact_c()/corner_c() numerical estimate of the two-channel optimum (bisection on c, boundary scan) and the extreme-function
                        ("corner") candidates: one channel at g = +1 or g = -1, i.e. a = (1 -+ B_z)/(1 +- B_z)
 """
 import sys as _sys
@@ -177,7 +177,7 @@ def sym_c(p, beta, tol=1e-13):
     return 2 * hi * hi
 
 def exact_c(p, beta, n=3000, tol=1e-11, clo=1.0):
-    """exact closure optimum over all pairs, restricted to c >= clo.  returns c (= clo if clo is feasible)"""
+    """numerical estimate (boundary sampling, local refinement, bisection) of the closure optimum over all pairs, restricted to c >= clo.  returns c (= clo if clo is feasible)"""
     xi, tau, eps = boundary_samples(p, beta, n)
     cs = sym_c(p, beta)
     if cs <= clo: return clo, cs

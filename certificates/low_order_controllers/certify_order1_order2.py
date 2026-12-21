@@ -1,7 +1,7 @@
-"""Exact certification of the tolerated loss of the order-one and order-two controllers of Sec. VI-A
+"""Exact certification of the tolerated loss of the order-one and order-two controllers of Sec. VII-A
 (values 0.566 / 0.636 at order one and 0.887 / 0.887 at order two; symmetric / any).
 
-Plant: (33) with tilde z = 2/5, i.e. P = (3s-7)(s+1)/(5(s-1)^2). Controllers: controllers_order1_order2.json.
+Plant: (31) with tilde z = 2/5, i.e. P = (3s-7)(s+1)/(5(s-1)^2). Controllers: controllers_order1_order2.json.
 Method (exact, rational arithmetic): the float coefficients are converted exactly to rationals, so each controller
 is a specific rational controller. For a channel with effectiveness t in [0,1], the characteristic polynomial is
 c_t(s) = A(s) + t B(s). Stability can change only at a real root t of a_0(t) (degree drop), a_n(t) (root at s = 0)

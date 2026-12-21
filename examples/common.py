@@ -1,4 +1,4 @@
-"""Closed forms shared by the engineering examples (Section XI of the paper).
+"""Closed forms shared by the engineering examples (Section VIII of the paper).
 
 For a plant with exactly two unstable poles p1, p2 (two real poles, a real double pole, or a complex-conjugate pair)
 and exactly one simple zero z in the open right half-plane:
@@ -11,10 +11,10 @@ and exactly one simple zero z in the open right half-plane:
      rho*_sym = min{1, 2D/(1+v)^2},  rho* = min{1, D (1 + theta^2)}
   If B_p(z) < 0 (two real poles with z between them), the plant is a tie (Cor. 2(c)).
 
-One fault at a time with m channels (Cor. 2, Sec. IX): unless the plant is a tie by Cor. 2(c), it is a tie iff (FL) holds,
+One fault at a time with m channels (Cor. 2, Sec. VI-A): unless the plant is a tie by Cor. 2(c), it is a tie iff (FL) holds,
 i.e. gamma* < (sqrt(m) + sqrt(m-1))^2; at equality some asymmetric controller, but no symmetric one, tolerates a
 complete loss (an advantage at a complete loss, both suprema 1); above it rho* > rho*_sym (a gap).
-Any k of m channels at once (Sec. X): equal sharing tolerates the complete loss of k channels iff
+Any k of m channels at once (Sec. VI-B): equal sharing tolerates the complete loss of k channels iff
 x*_sym^2 < (m - k)/m; whether an asymmetric controller does better for a given plant is not decided by this test.
 """
 import sys as _sys
@@ -55,7 +55,7 @@ def twopole_one_zero(p1, p2, z):
     hat_sym, hat = 2 * D / (1 + v) ** 2, D * (1 + theta ** 2)
     assert abs(min(1.0, hat_sym) - out['rho_sym']) < 1e-9, (hat_sym, out['rho_sym'])   # Thm 4 vs Cor. 1(b)
     out.update(v=v, D=D, theta=theta, hat_rho_sym=hat_sym, hat_rho=hat, rho=min(1.0, hat))
-    # Cor. 2 / Thm 4: not straddling and not (FL) -> a gap if hat_rho_sym < 1 (rho*_sym < 1 < or = rho*, strictly larger),
+    # Cor. 2 / Thm 4: not straddling and not (FL) -> a gap if hat_rho_sym < 1 (rho*_sym < rho* <= 1),
     # and an advantage at a complete loss if hat_rho_sym = 1 exactly (both suprema 1)
     out['gap'] = (not out['tie']) and hat_sym < 1
     out['endpoint'] = (not out['tie']) and hat_sym >= 1

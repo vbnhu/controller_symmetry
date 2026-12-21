@@ -1,9 +1,12 @@
-"""Example of Section VIII: exact certification of the two order-eight designs for P = (s-1)/(s^2-2s+2)
+"""Example of Section XII: exact certification of the two order-eight designs for P = (s-1)/(s^2-2s+2)
 (non-symmetric pair: worst peak in [18.344230, 18.344231); symmetric controller of the same order: 25.04).
 Routh arrays in rational arithmetic and Sturm root counts (SymPy) of
 gamma^2 |chi(j w)|^2 - |d(j w) Y(j w)|^2  as a polynomial in x = w^2 on [0, inf)
 (no root at the upper end of the bracket, at least one root at the lower end); the bound of 100 rad/s on the
 closed-loop pole magnitudes is checked exactly by a Moebius substitution and a Routh array.
+The last check is a comparison, not an enclosure of the symmetric infimum: the exact upper end 18.344231 of the
+non-symmetric worst peak is compared with 20.66704798, the symmetric infimum of Proposition 4 as evaluated
+numerically (to 8 decimals) by ../problem2_symmetric_infimum/problem2_symmetric_infimum.py.
 The controller coefficients are read as decimal text from example_order8.m (same folder) and taken as exact
 rationals. In the printed lines, "L out" and "R out" are the loops with a complete loss of the left and of the
 right channel.
@@ -101,7 +104,8 @@ for tag in ('ns', 's'):
         check('%-8s sensitivity peak in [%s, %s)  (Sturm: hi^2|chi|^2-|dY|^2 has no root on [0,inf), lo^2|chi|^2-|dY|^2 has one; peak near w = %.6f)'
               % (name, brackets[name][0], brackets[name][1], wpk), up and low)
 gs = sp.Rational('20.66704798')
-check('non-symmetric worst peak <= 18.344231 < 20.66704797 < symmetric infimum (20.66704798 to 8 decimals, Proposition 7; see prop7_values/)', sp.Rational('18.344231') < gs)
+check('comparison: 18.344231 (exact upper end of the non-symmetric worst-peak enclosure above) < 20.66704798 (symmetric infimum of Proposition 4, '
+      'a numerical evaluation to 8 decimals by ../problem2_symmetric_infimum/, not enclosed by this certificate)', sp.Rational('18.344231') < gs)
 print('      ratio 18.344231/20.66704798 = %.6f, i.e. %.2f %% below the symmetric infimum' % (18.344231/20.66704798, 100*(1 - 18.344231/20.66704798)))
-print('      lower bound for all controllers: gamma^3/(gamma-2) >= gamma*^3 = 125 gives gamma >= 10 (bound (40))')
+print('      lower bound for all controllers: gamma^3/(gamma-2) >= gamma*^3 = 125 gives gamma >= 10 (bound (39))')
 print('ALL PASS' if ok else 'SOME FAILED')

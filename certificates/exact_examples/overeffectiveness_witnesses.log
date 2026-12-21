@@ -1,4 +1,4 @@
-largest epsilon covered by Proposition 6 (3 eps <= mu^2 rho*_sym(eps)): 0.045202105568165354
+largest epsilon covered by Proposition 3 (3 eps <= mu^2 rho*_sym(eps)): 0.045202105568165354
 eps, rho, sym 48/125 27/250 40752/378125
 gL, gR, Pick slack 1 [-0.9724071737196516, -0.9355763594185883] 0.004186838671141127
 gL, gR, Pick slack 9999999/10000000 [-0.9724071395598837, -0.9355760979916181] 0.0041867414823586096

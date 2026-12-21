@@ -3,7 +3,7 @@
    gamma* = 2                        ->              3.0   paper         3.00   ok
    gamma* = 3                        ->     6.2147195278   paper      6.21472   ok
    gamma* = 4                        ->     11.580295383   paper        11.58   ok
-   gamma* = 5  [Sec. VIII example]   ->    20.6670479772   paper  20.66704798   ok
+   gamma* = 5  [Sec. XII example]    ->    20.6670479772   paper  20.66704798   ok
    gamma* = 6                        ->    36.1928141754   paper        36.19   ok
    gamma* = 2.6 [0.5+-j]             ->    4.73266488144   paper      4.73266   ok
    gamma* = 2.44/1.64 [0.2+-j]       ->    1.87307777773   paper      1.87308   ok
@@ -37,5 +37,5 @@
    the test changes sign at gamma* = 81.5003 (paper: about 81.5)
    at gamma*=80: L = 87.101175  i.e. gamma_circ(80) ~ sqrt(2) exp(L/2) = 1.1596e+19 ; gamma_circ(10) ~ 324.16078 ; gamma_circ(20) ~ 75354.896
    x(1-x^2) at 1/sqrt(80) = 0.11040586  log2/(2pi) = 0.1103178
-(v) lower bound (40): gamma^3/(gamma-2) >= gamma*^3 at gamma*=5 -> 10.0
+(v) lower bound (39): gamma^3/(gamma-2) >= gamma*^3 at gamma*=5 -> 10.0
 ALL PASS

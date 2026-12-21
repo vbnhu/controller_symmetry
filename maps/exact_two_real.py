@@ -7,8 +7,9 @@ Labelling as in the paper: beta_1 > 0 and 1/beta_1 > 1/beta_2; x = a(p_1), y = a
   T(y) = (al y + be)/(ga y + de),  al = b+ - r q+,  be = b- + r q-,  ga = b- - r q-,  de = b+ + r q+,
   b+- = beta_2 +- beta_1,  q+- = 1 +- beta_1 beta_2,  mu = (1-|beta_2|)/(1+|beta_2|),  y in [mu, 1/mu].
 
-Exact form:       2 - rho* = c* := min { yL^2 + yR^2 :  mu <= yL, yR <= 1/mu,  T(yL)^2 + T(yR)^2 <= yL^2 + yR^2 }   (rho* capped at 1)
-          tie  <=>  T(yL)^2 + T(yR)^2 >= yL^2 + yR^2  whenever  yL^2 + yR^2 <= 2 xbar^2.
+Exact form:       2 - rho* = max{1, c*},  c* := min { yL^2 + yR^2 :  mu <= yL, yR <= 1/mu,  T(yL)^2 + T(yR)^2 <= yL^2 + yR^2 }
+          uncapped: no gain from an unequal split  <=>  T(yL)^2 + T(yR)^2 >= yL^2 + yR^2  whenever  yL^2 + yR^2 <= 2 xbar^2;
+          with the cap at a complete loss the plant is also a tie under (FL), 2 xbar^2 < 1 (early return below).
 Only the lower boundary enters; the upper boundary and the box are not needed.
 Curvature:        with H(X) = T(sqrt X)^2,  sign H''(y^2) = - sign(D) sign(Qc(y)),  Qc(y) = 3 al ga y^2 + 4 be ga y + be de,  D = al de - be ga.
 

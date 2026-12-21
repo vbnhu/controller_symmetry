@@ -1,4 +1,4 @@
-"""Engineering example: the Whipple benchmark bicycle (Section XI of the paper, figure fig_bicycle.pdf).
+"""Engineering example: the Whipple benchmark bicycle (Section VIII of the paper, Fig. 6, file fig_bicycle.pdf).
 
 Model: J. P. Meijaard, J. M. Papadopoulos, A. Ruina and A. L. Schwab, "Linearized dynamics equations for the balance
 and steer of a bicycle: a benchmark and review", Proc. R. Soc. A 463:1955-1982, 2007 (doi:10.1098/rspa.2007.1857).
@@ -151,7 +151,7 @@ if __name__ == '__main__':
     o = margins(2.0); rs, ra = engine_check(o['poles'][0], o['poles'][1], Z)
     print('\nat 2 m/s: closed form rho*_sym %.6f rho* %.6f (threshold before the cap %.4f); numerical engine %.6f %.6f'
           % (o['rho_sym'], o['rho'], o['hat_rho'], rs, ra))
-    print('\nvalues printed in the paper (Section XI, Table V, Fig. 7):')
+    print('\nvalues printed in the paper (Section VIII, Table III, Fig. 6):')
     expect('weave speed [m/s]', vw, 4.292, 5e-4); expect('capsize speed [m/s]', vc, 6.024, 5e-4)
     expect('zero of steer torque -> steer angle [1/s]', Z, 3.135, 5e-4)
     o2, o15 = margins(2.0), margins(1.5)
@@ -164,10 +164,10 @@ if __name__ == '__main__':
     expect('2 m/s: hat rho_sym', o2['hat_rho_sym'], 0.564, 5e-4)
     for thr, tgt in ((fl_threshold(2), 2.629), (fl_threshold(3), 2.165), (2 + np.sqrt(3), 3.039)):
         expect('speed where gamma* = %.4f [m/s]' % thr, brentq(g, 1.0, 4.2, args=(thr,), xtol=1e-12), tgt, 5.1e-4)
-    for lab, o, re_, im_ in (('2 m/s', o2, 2.68, 1.68), ('1.5 m/s', o15, 3.11, 1.31)):     # Table V poles and zero
+    for lab, o, re_, im_ in (('2 m/s', o2, 2.68, 1.68), ('1.5 m/s', o15, 3.11, 1.31)):     # Table III poles and zero
         p = o['poles'][0]
         expect(lab + ': unstable pole, real part', p.real, re_, 5.1e-3); expect(lab + ': unstable pole, |imaginary part|', abs(p.imag), im_, 5.1e-3)
-    expect('zero (Table V, two decimals)', Z, 3.13, 5.1e-3)
+    expect('zero (Table III, two decimals)', Z, 3.13, 5.1e-3)
     expect('engine vs closed form, rho*_sym (2 m/s)', rs - o2['rho_sym'], 0.0, 1e-6)
     expect('engine vs closed form, rho* (2 m/s)', ra - o2['rho'], 0.0, 5e-4)
     vc0 = cancellation_speed()

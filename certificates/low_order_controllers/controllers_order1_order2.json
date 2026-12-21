@@ -1,5 +1,5 @@
 {
- "_comment": "Controllers of order one and two for the plant (33) with tilde z = 2/5, i.e. P = (3s-7)(s+1)/(5(s-1)^2) (Sec. VI-A). k_L = nL/den, k_R = nR/den, one shared monic denominator; coefficients highest power first, IEEE doubles printed with 17 significant digits (the certificate treats each double as the exact rational it represents). search_value = tolerated loss found by the numerical search.",
+ "_comment": "Controllers of order one and two for the plant (31) with tilde z = 2/5, i.e. P = (3s-7)(s+1)/(5(s-1)^2) (Sec. VII-A). k_L = nL/den, k_R = nR/den, one shared monic denominator; coefficients highest power first, IEEE doubles printed with 17 significant digits (the certificate treats each double as the exact rational it represents). search_value = tolerated loss found by the numerical search.",
  "order1_symmetric": {
   "order": 1,
   "search_value": 0.5661463713682654,

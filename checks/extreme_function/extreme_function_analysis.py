@@ -1,9 +1,10 @@
-"""Analysis of the extreme-function check (long version, Section V-C, complex pair of Fig. 5(b)).
+"""Analysis of the extreme-function check (long version, Section V-D, complex pair of Fig. 5(b)).
 
-Paper statement: for the complex pair of Fig. 5(b) (poles 1 +- 0.5j, two real zeros z1 < z2), the better of rho*_sym and
+Statement checked: for the complex pair of Fig. 5(b) (poles 1 +- 0.5j, two real zeros z1 < z2), the better of rho*_sym and
 the losses reached with one channel at an extreme function a = (1 -+ B_z)/(1 +- B_z) agrees with rho* from a separate
 boundary search to within 1e-7 at all but 62 of the 15 405 grid points with z1 < z2 and rho*_sym < 0.9995; at 30 of them
 the extreme function gives no advantage over rho*_sym; the largest shortfall is about 6.4e-4 (6.36e-4).
+The paper quotes the 62 points and the largest shortfall.
 
 Data: extreme_function_map.npz (from extreme_function_map.py) and the engine map maps/data/map_E_201.npz.
 The script prints the analysis and exits with status 1 if the three numbers of the statement are not reproduced.
@@ -32,7 +33,7 @@ if not (np.allclose(z1, X[j], rtol=0, atol=1e-12) and np.allclose(z2, Y[i], rtol
 if np.abs(rho_s - rs[i, j]).max() > 1e-8: problems.append('rho*_sym differs from map E by %.1e' % np.abs(rho_s - rs[i, j]).max())
 if not np.all(np.isfinite(A[:, :8])): problems.append('nonfinite values in the stored search')
 if sh.min() < -1e-9: problems.append('the extreme-function value exceeds the boundary search by %.1e' % -sh.min())
-# documented ordering: 1 <= c_exact <= c_extreme <= c_sym (searches restricted to c >= 1; the exact optimum is the best)
+# documented ordering: 1 <= c_exact <= c_extreme <= c_sym (searches restricted to c >= 1; the boundary search, column c_exact, gives the best value)
 if not (np.all(ce >= 1 - 1e-12) and np.all(ce <= cc + 1e-9) and np.all(cc <= cs + 1e-12)):
     problems.append('stored values violate 1 <= c_exact <= c_extreme <= c_sym')
 print('correspondence with map E:', 'ok' if not problems else '; '.join(problems))
@@ -46,7 +47,7 @@ k = np.argsort(-sh)[:12]
 print('largest shortfalls:   z1       z2      rho_sym    extreme    exact     shortfall   stored engine   dist. of g_L, g_R from the corners')
 for q in k: print('                   %.5f  %.5f  %.6f  %.6f  %.6f  %.2e   %.6f        %.3f  %.3f' % (z1[q], z2[q], rho_s[q], rho_c[q], rho_e[q], sh[q], ra[i[q], j[q]], dL[q], dR[q]))
 nc = np.abs(sh) > 1e-7                       # disagreement in either direction
-dmin = np.minimum(dL, dR)[nc]                   # Section V-C: there both channels are away from the extreme functions
+dmin = np.minimum(dL, dR)[nc]                   # there both channels are away from the extreme functions (checked below)
 if not (np.all(np.isfinite(dmin)) and np.all(dmin > 1e-3)):
     problems.append('corner distances on the disagreement set are missing or not positive')
 n_none = int(np.sum(nc & (np.abs(rho_c - rho_s) < 1e-9)))
@@ -60,7 +61,7 @@ print('stored evidence:', 'consistent' if not problems else '; '.join(problems))
 ok = not problems and n_pts == 15405 and n_nc == 62 and n_none == 30 and round(smax, 6) == 6.36e-4
 print()
 print('paper statement: %d of %d points differ by more than 1e-7 (paper: 62 of 15 405); %d without advantage (paper: 30); '
-      'largest shortfall %.2e (paper: 6.36e-4)  ->  %s' % (n_nc, n_pts, n_none, smax, 'REPRODUCED' if ok else 'NOT REPRODUCED'))
+      'largest shortfall %.2e (paper: about 6.4e-4)  ->  %s' % (n_nc, n_pts, n_none, smax, 'REPRODUCED' if ok else 'NOT REPRODUCED'))
 if ok:                                          # the 62 points are written only for a consistent result
     os.makedirs(os.path.join(HERE, 'out'), exist_ok=True)
     np.save(os.path.join(HERE, 'out', 'noncorner_points.npy'), A[nc])

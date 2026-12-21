@@ -37,17 +37,17 @@ EXAMPLES = ['bicycle.py', 'compressor_surge.py', 'converter_rule.py', 'rea1.py']
 
 # certificate scripts under certificates/: (script, arguments, stored log), paths relative to certificates/
 CERTIFICATES = [
-    ('sec6a_low_order/certify_order1_order2.py', [], 'sec6a_low_order/certify_order1_order2.log'),
-    ('sec8_designs/verify_order8_exact.py', [], 'sec8_designs/verify_order8_exact.log'),
-    ('prop7_values/prop7_values.py', [], 'prop7_values/prop7_values.log'),
-    ('sec8_designs/sym_bound.py', [], 'sec8_designs/sym_bound.log'),
+    ('low_order_controllers/certify_order1_order2.py', [], 'low_order_controllers/certify_order1_order2.log'),
+    ('problem2_designs/verify_order8_exact.py', [], 'problem2_designs/verify_order8_exact.log'),
+    ('problem2_symmetric_infimum/problem2_symmetric_infimum.py', [], 'problem2_symmetric_infimum/problem2_symmetric_infimum.log'),
+    ('problem2_designs/sym_bound.py', [], 'problem2_designs/sym_bound.log'),
     ('appC_identities/appC_symbolic_identities.py', [], 'appC_identities/appC_symbolic_identities.log'),
     ('exact_examples/multiplier_and_axis_pole_examples.py', [], 'exact_examples/multiplier_and_axis_pole_examples.log'),
     ('exact_examples/overeffectiveness_witnesses.py', [], 'exact_examples/overeffectiveness_witnesses.log'),
     ('exact_examples/curvature_counterexample_complex_pair.py', [], 'exact_examples/curvature_counterexample_complex_pair.log'),
     ('exact_examples/curvature_counterexample_real_poles.py', [], 'exact_examples/curvature_counterexample_real_poles.log'),
     ('exact_examples/curvature_counterexample_real_poles_exact.py', [], 'exact_examples/curvature_counterexample_real_poles_exact.log'),
-] + [('sec8_designs/certify_design.py', [j + '.json'], 'sec8_designs/certify_' + j + '.log')
+] + [('problem2_designs/certify_design.py', [j + '.json'], 'problem2_designs/certify_' + j + '.log')
      for j in ('design_example_1000rad_nonsym', 'design_example_1000rad_sym', 'design_poles0.5pmj_zero1',
                'design_poles0.3pmj_zero1', 'design_poles0.2pmj_zero1', 'design_pole1_zero2_deg18')]
 TIME_WORDS = ('time', 'seconds', 'elapsed')
@@ -58,10 +58,10 @@ FIGURES = {
     'fig_geometry_complex.pdf': ('long', 'fig_geometry_complex.pdf'),  # long version, Fig. 3
     'fig_maps.pdf':             ('long', 'fig_maps.pdf'),              # long version, Fig. 4
     'fig_maps2.pdf':            ('long', 'fig_maps2.pdf'),             # long version, Fig. 5
-    'fig_sens.pdf':             ('long', 'fig_sens.pdf'),              # long version, Fig. 6
+    'fig_sens.pdf':             ('long', 'fig_sens.pdf'),              # long version, Fig. 7
     'fig_geometry_letter.pdf':  ('letter', 'fig_geometry.pdf'),        # letter, Fig. 1
     'fig_maps_letter.pdf':      ('letter', 'fig_maps_letter.pdf'),     # letter, Fig. 2
-    'fig_bicycle.pdf':          ('long', 'fig_bicycle.pdf'),           # long version, Fig. 7 (examples/bicycle.py)
+    'fig_bicycle.pdf':          ('long', 'fig_bicycle.pdf'),           # long version, Fig. 6 (examples/bicycle.py)
 }
 # default reference folders: the source folders of the two papers, when this repository sits inside them
 # (recognized by one of their figure files)

@@ -1,5 +1,5 @@
 """Engineering example: the design rule for an m-phase interleaved boost converter feeding a constant-power load
-(Sections V-C and IX of the paper).
+(Section VIII of the paper, eq. (32)).
 
 Lossless averaged model, voltage-mode duty control, m identical phases of inductance L each (parallel inductance
 L_b = L/m), output capacitance C, output voltage V, duty ratio D = 1 - V_in/V, load power P. From duty perturbations to
@@ -65,7 +65,7 @@ if __name__ == '__main__':
     rmin, rmax = min(o['ratio'] for o in lo), max(o['ratio'] for o in hi)
     gmin, gmax = min(o['gamma'] for o in lo), max(o['gamma'] for o in hi)
     print('\nrange over all listed operating points: W_L/W_C %.5f .. %.5f, gamma* %.4f .. %.4f' % (rmin, rmax, gmin, gmax))
-    print('\nvalues printed in the paper (Section V-C):')
+    print('\nvalues printed in the paper (Section VIII):')
     expect('W_L/W_C, smallest (x 1e4)', 1e4 * rmin, 6.5, 0.051); expect('W_L/W_C, largest', rmax, 0.066, 5e-4)
     expect('gamma*, smallest', gmin, 1.001, 5.1e-4); expect('gamma*, largest', gmax, 1.13, 5.1e-3)
     for (name, m, Vin, V, L, C, Pnom, Ps), tgt in zip(SETS, (16, 31)):

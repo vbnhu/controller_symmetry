@@ -1,4 +1,4 @@
-"""Extreme-function check, 40-digit part (long version, Section V-C): at four of the grid points of the complex-pair map
+"""Extreme-function check, 40-digit part (long version, Section V-D): at four of the grid points of the complex-pair map
 of Fig. 5(b) where the boundary search exceeds the extreme-function value, an explicit pair of channels, checked in
 40-digit arithmetic, tolerates a loss above the extreme-function value. For each point:
  1. start from the double-precision optimum, solve for the boundary pair (g_L = eL (s-aL)/(s+aL), g_R = eR (s-aR)/(s+aR)) with

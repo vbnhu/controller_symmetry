@@ -1,4 +1,4 @@
-"""Section V-B, same example as curvature_counterexample_real_poles.py (poles 1, 2; zeros 8/25, 13/5), in exact
+"""Section V-C, same example as curvature_counterexample_real_poles.py (poles 1, 2; zeros 8/25, 13/5), in exact
 rational arithmetic with rigorous square-root enclosures: x*_sym is bracketed by bisection in rationals,
 Upsilon(x*_sym) > 0.0068 (so H''(X*) > 0 and Q(e) > 0), rho*_sym < 0.349007868 < 0.349195, and the two channels
 with the squared pole values (0.6847205, 0.3937273) and (0.9660845, 1.2570777) at the poles (2, 1) satisfy the

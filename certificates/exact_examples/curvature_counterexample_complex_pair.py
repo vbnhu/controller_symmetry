@@ -1,7 +1,7 @@
-"""Section V-C: the curvature test Gamma < 0 is not necessary for a gap. Exact rational arithmetic.
+"""Section V-D: the curvature test Gamma < 0 is not necessary for a gap. Exact rational arithmetic.
 Pole p = 2 - j (and its conjugate), zeros 1.55 and 7.4: Gamma > 0.00106 and rho*_sym < 0.46856920, whereas
 the pole values a_L(p) = 0.73633 + 0.14447j, a_R(p) = 1.01048 + j Im a_R(p) are images of points strictly
-inside the lens (29) ('disc slack' > 0) and satisfy (9) with the loss rho := 2 - Re(a_L(p)^2 + a_R(p)^2), an exact
+inside the lens (27) ('disc slack' > 0) and satisfy (9) with the loss rho := 2 - Re(a_L(p)^2 + a_R(p)^2), an exact
 rational number printed as 0.46870256409863625 (the paper's 0.46870256 is this value rounded).
 u* is bracketed by bisection in rationals; 'Gamma lower' and 'sym upper' are rigorous one-sided bounds.
 Run: /usr/bin/python3 -B curvature_counterexample_complex_pair.py

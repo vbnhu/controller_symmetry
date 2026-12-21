@@ -26,7 +26,7 @@ PASS  L out    sensitivity peak in [25.040292, 25.040293)  (Sturm: hi^2|chi|^2-|
 PASS  R out    closed loop Hurwitz (exact Routh), degree 10
 PASS  R out    all closed-loop poles in |s| < 100 (exact)
 PASS  R out    sensitivity peak in [25.040292, 25.040293)  (Sturm: hi^2|chi|^2-|dY|^2 has no root on [0,inf), lo^2|chi|^2-|dY|^2 has one; peak near w = 0.799742)
-PASS  non-symmetric worst peak <= 18.344231 < 20.66704797 < symmetric infimum (20.66704798 to 8 decimals, Proposition 7; see prop7_values/)
+PASS  comparison: 18.344231 (exact upper end of the non-symmetric worst-peak enclosure above) < 20.66704798 (symmetric infimum of Proposition 4, a numerical evaluation to 8 decimals by ../problem2_symmetric_infimum/, not enclosed by this certificate)
       ratio 18.344231/20.66704798 = 0.887608, i.e. 11.24 % below the symmetric infimum
-      lower bound for all controllers: gamma^3/(gamma-2) >= gamma*^3 = 125 gives gamma >= 10 (bound (40))
+      lower bound for all controllers: gamma^3/(gamma-2) >= gamma*^3 = 125 gives gamma >= 10 (bound (39))
 ALL PASS

@@ -1,4 +1,4 @@
-"""Engineering example: the unstable chemical reactor REA1 of the COMPleib collection (Section XI of the paper).
+"""Engineering example: the unstable chemical reactor REA1 of the COMPleib collection (Section VIII of the paper).
 
 Model: F. Leibfritz, "COMPleib: COnstrained Matrix-optimization Problem library", entry REA1 ("The Chemical Reactor
 Example", from Y. S. Hung and A. G. J. MacFarlane, "Multivariable Feedback: A Quasi-Classical Approach", Lecture
@@ -52,7 +52,7 @@ if __name__ == '__main__':
             o['gamma'], o['rho_sym'], o['rho'], 100 * (o['rho'] - o['rho_sym']), o['rho_sym3']))
     o = analyse(MODELS['REA1']); rs, ra = engine_check(o['up'][0], o['up'][1], o['z'])
     print('REA1 numerical engine: rho*_sym %.6f rho* %.6f' % (rs, ra))
-    print('\nvalues printed in the paper (Section XI, Table V):')
+    print('\nvalues printed in the paper (Section VIII, Table III):')
     for lab, val, tgt, tol in (('poles: larger', o['up'][1], 1.991, 5e-4), ('poles: smaller', o['up'][0], 0.0635, 5e-5),
                                ('zero', o['z'], 2.156, 5e-4), ('gamma*', o['gamma'], 26.69, 0.0051),
                                ('rho*_sym [%]', 100 * o['rho_sym'], 27.9, 0.051), ('rho* [%]', 100 * o['rho'], 28.3, 0.051),

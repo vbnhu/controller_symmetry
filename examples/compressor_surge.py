@@ -1,4 +1,4 @@
-"""Engineering example: compressor surge (Section XI of the paper).
+"""Engineering example: compressor surge (Section VIII of the paper).
 
 Model: the Greitzer surge model in the nondimensional form of Moore and Greitzer, as used by J. T. Gravdahl,
 "Modeling and Control of Surge and Rotating Stall in Compressors", Dr.ing. thesis, NTNU, 1998
@@ -82,7 +82,7 @@ if __name__ == '__main__':
     print('complex unstable pair for gamma_T in [%.4f, %.4f]' % (min(cplx), max(cplx)) if cplx else 'no complex pair in [0.50, 0.61]')
     o = margins(0.50); rs, ra = engine_check(o['poles'][0], o['poles'][1], o['z'])
     print('\nat gamma_T = 0.50: closed form rho*_sym %.6f rho* %.6f; numerical engine %.6f %.6f' % (o['rho_sym'], o['rho'], rs, ra))
-    print('\nvalues printed in the paper (Section XI, Table V):')
+    print('\nvalues printed in the paper (Section VIII, Table III):')
     a, b, c = margins(0.61), margins(0.54), margins(0.50)
     expect('gamma_T = 0.61: gamma*', a['gamma'], 1.01, 0.0051)
     if not a['fl']: raise SystemExit('MISMATCH: gamma_T = 0.61 should satisfy (FL)')
@@ -95,7 +95,7 @@ if __name__ == '__main__':
         expect(lab, val, tgt, 0.51 if 'flow' in lab else (0.051 if ('%' in lab or 'points' in lab) else 0.0051))
     if not (isinstance(b['poles'][0], complex) and not isinstance(c['poles'][0], complex)):
         raise SystemExit('MISMATCH: pole types at gamma_T = 0.54 (complex) and 0.50 (real)')
-    # Table V poles and zeros (four decimals)
+    # Table III poles and zeros (four decimals)
     expect('0.54: unstable pole, real part', b['poles'][0].real, 0.0179, 5.1e-5)
     expect('0.54: unstable pole, |imaginary part|', abs(b['poles'][0].imag), 0.0064, 5.1e-5)
     expect('0.54: zero', b['z'], 0.0377, 5.1e-5)

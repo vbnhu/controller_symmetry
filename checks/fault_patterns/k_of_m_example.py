@@ -1,4 +1,4 @@
-"""Example of the theorem on patterns of losses (long version, Section X, Theorem 6(ii); construction in Appendix H):
+"""Example of the theorem on patterns of losses (long version, Section VI-B, Theorem 6(ii); construction in Appendix F):
 any 2 of m = 3 identical input channels may lose effectiveness at the same time.
 
 Set-up
@@ -10,7 +10,7 @@ Set-up
               psi = arg f(e^{j phi}),  rho = 4 L sin^2(psi)
               shares t_j:  rho t_j = a_j (1 - f^2) + b_j (1 - f^{-2})
 With the shares t_j (sum_j t_j = T, the nominal complementary sensitivity), the loop with the effectiveness 1 - rho d_j
-is internally stable iff 1 - rho d^T t has no zero in the closed right half-plane (Lemma 16 of the long version).
+is internally stable iff 1 - rho d^T t has no zero in the closed right half-plane (Lemma 9 of the long version).
 Since rho d^T t = (a^T d)(1 - f^2) + (b^T d)(1 - f^{-2}), the pattern enters only through a^T d and b^T d.
 
 Checks (exit status 0 iff all pass)
@@ -23,7 +23,7 @@ Checks (exit status 0 iff all pass)
       {d3 = 0}, {d2 = 0}, {d1 = 0} (4e6 frequencies, log spaced on 1e-6..1e6 rad/s, plus s = 0 and infinity, where the
       function equals 1; the negative frequencies follow by conjugation). Near-zeros of size about 2.5e-7 occur at the
       vertex patterns; the largest phase step between neighbouring frequencies is printed to show that they are resolved
-  (5) rho = 0.3818819... against the symmetric limit (m/l) sin^2(phi) = 0.375 (eq. (46) with (x*_sym)^2 = cos^2(phi)),
+  (5) rho = 0.3818819... against the symmetric limit (m/l) sin^2(phi) = 0.375 (eq. (30) with (x*_sym)^2 = cos^2(phi)),
       m = 3 channels, largest total loss l = 2
 
 usage: python3 k_of_m_example.py [ngrid]    (ngrid points per side of each fault box, default 11)"""

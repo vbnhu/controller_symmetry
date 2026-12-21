@@ -1,8 +1,8 @@
-"""Exact arithmetic for two examples of Section IV with the unstable poles 9 +- 40j and the zeros 41/2, 82.
-(1) Discussion of Theorem 2(ii): both weights equal -169/241 and (x*_sym)^2 = 1296/42025, yet two points of
+"""Exact arithmetic for two examples with the unstable poles 9 +- 40j and the zeros 41/2, 82.
+(1) Section IV, discussion of Theorem 2(ii): both weights equal -169/241 and (x*_sym)^2 = 1296/42025, yet two points of
     V have the mean c 1 with c < 0, so no multiplier exists (the two channels have g(p) = 3j/4 and
-    g(p) = -3j/4, which lie strictly inside the lens (29): 'lens slack' > 0).
-(2) Remark 1 (Section IX): the same pole data admit a level rho = 2(1-c) > 2, which a plant pole at s = 0 forbids.
+    g(p) = -3j/4, which lie strictly inside the lens (27): 'lens slack' > 0).
+(2) Remark 1 (Appendix A): the same pole data admit a level rho = 2(1-c) > 2, which a plant pole at s = 0 forbids.
 The last two lines illustrate gamma* = 0 for P = (s+1)/(s-1) (Section II) and the closed perturbation set
 (Section III).
 Run: /usr/bin/python3 -B multiplier_and_axis_pole_examples.py

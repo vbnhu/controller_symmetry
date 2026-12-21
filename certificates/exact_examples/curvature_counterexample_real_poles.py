@@ -1,5 +1,5 @@
 #!/usr/bin/python3
-"""Section V-B: the local test (19) of Theorem 3(ii) is not necessary for a gap, not even for two real poles.
+"""Section V-C: the local test (19) of Theorem 3(ii) is not necessary for a gap, not even for two real poles.
 Poles 1, 2; zeros 8/25, 13/5: Q(e) > 0 for every tangent e, yet rho*_sym < 0.349007868 while two channels with
 the squared pole values printed in the paper tolerate the loss 0.349195.
 Exact rationals where possible (weights, sums of squares), mpmath (50 digits) otherwise.
@@ -63,13 +63,13 @@ assert rho_sym < mp.mpf("0.349007868") and rho_sym > mp.mpf("0.349007")
 f = lambda q: mp.mpf(q.numerator) / q.denominator
 K1, K2, K3, K4 = f(k1), f(k2), f(k3), f(k4)
 T = lambda y: (K1 * y + K2) / (K4 - K3 * y)
-# Upsilon and H'' (eq. (55))
+# Upsilon and H'' (eq. (48))
 Ups = lambda y: 3 * K1 * K3 * y ** 2 + 4 * K2 * K3 * y - K2 * K4
 H = lambda X: T(mp.sqrt(X)) ** 2
 Hp = mp.diff(H, Xs); Hpp = mp.diff(H, Xs, 2)
 Hpp_formula = (K1 * K4 + K2 * K3) * Ups(xstar) / (2 * xstar ** 3 * (K4 - K3 * xstar) ** 4)
 print("Upsilon(x*) =", mp.nstr(Ups(xstar), 10), " paper: > 0.0068")
-print("H'(X*) =", mp.nstr(Hp, 12), " H''(X*) numeric =", mp.nstr(Hpp, 12), " by (55) =", mp.nstr(Hpp_formula, 12))
+print("H'(X*) =", mp.nstr(Hp, 12), " H''(X*) numeric =", mp.nstr(Hpp, 12), " by (48) =", mp.nstr(Hpp_formula, 12))
 assert Ups(xstar) > mp.mpf("0.0068") and Hpp > 0 and Hp < 1 and abs(Hpp - Hpp_formula) < mp.mpf(10) ** -20
 
 # Q(e) from the paper's general formula (19) and from the H'' formula

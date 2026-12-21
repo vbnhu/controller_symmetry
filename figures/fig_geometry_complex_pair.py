@@ -3,7 +3,7 @@ V = {a(p)^2 : a in A}; the value at conj(p) is the conjugate, so one point in th
 Loss rho is tolerated iff v_L + v_R = 2 - rho for two points of V (Corollary 1): the imaginary parts cancel and the
 midpoint lies on the real axis at 1 - rho/2. The symmetric limit is the point where the real axis leaves V.
 (a) poles 1 +- 0.5j, zeros 0.8 and 2.5: no advantage (a point of the complex-pair map, Fig. 5(b)).
-(b) poles 0.9 e^{+-j pi/6}, zero 1: symmetric controllers stop at 51.6 % loss; the channel values 0.746 - 0.679j and
+(b) poles 0.9 e^{+-j pi/6}, zero 1: symmetric controllers stop at 51.65 % loss; the channel values 0.746 - 0.679j and
     0.454 + 0.679j have midpoint 0.6, i.e., an 80 % loss (Theorem 4: rho* = 87.3 %). V is not symmetric about the
     real axis here; it is only for |p| = z.
 Fonts: STIX, embedded TrueType (no Type 3).

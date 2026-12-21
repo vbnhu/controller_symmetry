@@ -1,8 +1,8 @@
-%% Example of Section VIII (Problem 2): complete outages with a sensitivity bound -- reproduction script
+%% Example of Section XII (Problem 2): complete outages with a sensitivity bound -- reproduction script
 %
-% Terminology of this script and of Fig. 6: "healthy" = nominal loop (theta = 0); "left/right actuator jammed" =
+% Terminology of this script and of Fig. 7: "healthy" = nominal loop (theta = 0); "left/right actuator jammed" =
 % complete loss of the left/right channel (theta = -1, 1); "bandwidth" = bound on the closed-loop pole magnitudes;
-% "limit" for symmetric controllers = the infimum of Proposition 7, which is not attained.
+% "limit" for symmetric controllers = the infimum of Proposition 4, which is not attained.
 %
 % Plant with two identical actuators on the same scalar dynamics:
 %       y = P * (etaL*uL + etaR*uR),   uL = -kL*y,   uR = -kR*y,
@@ -44,7 +44,8 @@ r_s = three_loops(nP, dP, X_s, X_s, Y_s);
 % A jam halves the loop gain of a symmetric design, so the healthy loop must stay outside the disks
 % |L+1| < 1/gamma and |L+2| < 2/gamma. For gamma > 3 these are disjoint and the admissible region is a ring;
 % lifting to the strip that covers the ring gives a Pick-matrix test (one integer "sheet" k per complex pole).
-% For one right-half-plane zero the optimum depends on the plant only through gamma*:
+% For this plant (one right-half-plane zero, one complex pole pair, gamma* = 5 <= 80) the symmetric infimum is
+% determined by gamma* (Proposition 4(e)):
 %       gamma* = 1/sin(pi*Delta/(2*L)),  cosh(L) = (gamma^2-5)/4,  tanh(Delta/2)^2 = (gamma^2-9)/(9*(gamma^2-1)).
 price_inv = @(g) 1./sin(pi*2*atanh(sqrt((g.^2-9)./(9*(g.^2-1))))./(2*acosh((g.^2-5)/4)));
 gsym = fzero(@(g) price_inv(g) - gstar, [3.001 500]);

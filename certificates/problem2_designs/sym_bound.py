@@ -44,7 +44,7 @@ def Gamma0_ring(gs, lo=mp.mpf(3), hi=None):
     return mp.exp(hi)
 
 def Gamma0(gs):
-    """k = 0 optimum for gamma* = gs >= 2 (Proposition 7): gamma = sqrt(4 cosh L + 5), where the modulus L > 0 solves
+    """k = 0 optimum for gamma* = gs >= 2 (Proposition 4): gamma = sqrt(4 cosh L + 5), where the modulus L > 0 solves
     sin(pi Theta / (2L)) = 1/gs with Theta = 2 atanh(tanh(L/2)/3). Solving in L stays accurate for very large gamma
     (gamma_circ(80) is about 1.16e19); gs = 2 gives the limit L -> 0, gamma = 3."""
     gs = mp.mpf(gs)
@@ -99,7 +99,7 @@ if __name__ == '__main__':
         G = Gamma0(gs)
         cross = '' if gs == 2 else '   ring geometry: ' + mp.nstr(Gamma0_ring(gs, hi=G * 4), 12)
         print('   gamma* =', gs, ' Gamma0 =', mp.nstr(G, 12) + cross)
-    print('   gamma* = 80: Gamma0 =', mp.nstr(Gamma0(80), 8), '(Proposition 7: about 1.1596e19)')
+    print('   gamma* = 80: Gamma0 =', mp.nstr(Gamma0(80), 8), '(Proposition 4: about 1.1596e19)')
     print('== 3. same gamma*, different pole sets, full Pick matrix (k = 0 for real poles):')
     # (a) one real pole p=1, zero z=2 (gamma*=3);  (b) two real poles;  (c) double-ish;  (d) complex pair
     def gstar(z, poles):

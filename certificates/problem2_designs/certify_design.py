@@ -1,6 +1,6 @@
 """Exact check of a design for Problem 2 (worst of the three sensitivity peaks: nominal loop, loss of the
 left channel, loss of the right channel), for a plant with one real zero z in the right half-plane and either
-one real unstable pole p or one complex pair p, conj p (Section VIII of the paper).
+one real unstable pole p or one complex pair p, conj p (Section XII of the paper).
 
 Input: a JSON file with the closed-loop polynomials D (nominal loop), N1, N2 (the two outage loops),
 coefficients highest power first, and the plant data "poles", "zeros". The controller is k_j = X_j / Y with
@@ -16,7 +16,7 @@ Design (exact, python Fractions):
   if the file gives a bound B on the closed-loop pole magnitudes: all roots of D, N1, N2 have magnitude below B
   (exact Schur-Cohn test of the polynomials in s/B; exit status 1 otherwise);
   exact peak brackets by Sturm counts and bisection, printed with outward rounding (lower ends down, upper ends up).
-Symmetric class at the certified level (the level is below the infimum of Proposition 7):
+Comparison with the symmetric class at the certified level (whether symmetric controllers can reach it):
   ring case (level > 3): 3x3 Pick test on the universal cover, all sheets in [-6, 6], mpmath 60 digits
   (sym_bound.sheet_margin), plus the test on sheet zero in interval arithmetic;
   lune case (level <= 3): Pick test after the conformal map of the lune, mpmath 60 digits.

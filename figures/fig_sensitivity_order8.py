@@ -1,12 +1,12 @@
-"""Fig. 6 of the long version (Section VIII, Problem 2): sensitivity magnitudes of the nominal loop and of the two
+"""Fig. 7 of the long version (Section XII, Problem 2): sensitivity magnitudes of the nominal loop and of the two
 complete-loss loops, for the asymmetric order-8 design and the symmetric design of the same order (same bound,
 100 rad/s, on the closed-loop pole magnitudes).
 
-Data: plant P = (s-1)/(s^2-2s+2); controller coefficients from certificates/sec8_designs/designs_order8.json
+Data: plant P = (s-1)/(s^2-2s+2); controller coefficients from certificates/problem2_designs/designs_order8.json
 (keys nonsym / sym with Y, XL, XR as exact rationals; k_j = X_j / Y; descending powers of s).
 Loops: nominal S0 = 1/(1+P(kL+kR)); left channel lost S_L = 1/(1+P kR); right channel lost S_R = 1/(1+P kL).
 Checks: worst peaks 18.344 (asymmetric) and 25.04 (symmetric) as stated in the text; the symmetric infimum
-gamma_sym = 20.66704798 (Proposition 7) is drawn as the dashed line.
+gamma_sym = 20.66704798 (Proposition 4) is drawn as the dashed line.
 
 usage: python3 fig_sensitivity_order8.py
 env:   OUT_DIR  output folder (default: figures/out);  FIG_OUT  output file;  FIG_PNG  also write a 300-dpi PNG
@@ -29,7 +29,7 @@ plt.rcParams.update({'pdf.fonttype': 42, 'ps.fonttype': 42, 'font.size': FS, 'fo
 nP, dP = np.array([1.0, -1.0]), np.array([1.0, -2.0, 2.0])
 GSYM = 20.66704798
 OUT_DIR = os.environ.get('OUT_DIR', os.path.join(HERE, 'out'))
-DESIGNS = os.path.join(HERE, '..', 'certificates', 'sec8_designs', 'designs_order8.json')
+DESIGNS = os.path.join(HERE, '..', 'certificates', 'problem2_designs', 'designs_order8.json')
 d = json.load(open(DESIGNS))
 w = np.logspace(-2, 3, 40001); s = 1j * w
 

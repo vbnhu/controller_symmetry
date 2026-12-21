@@ -1,5 +1,5 @@
 """Extreme-function check on the complex-pair map of Fig. 5(b) of the long version (poles 1 +- 0.5j, two real zeros
-z1 < z2, 201 x 201 grid): the exact two-channel optimum (own boundary search, boundary_search.py) against the
+z1 < z2, 201 x 201 grid): a numerical estimate of the two-channel optimum (own boundary search, boundary_search.py) against the
 extreme-function candidates (one channel with g = +1 or -1, i.e. a = (1 -+ B_z)/(1 +- B_z)).
 Grid points: those of maps/data/map_E_201.npz with z1 < z2 and rho*_sym < 0.9995 (15 405 points).
 
